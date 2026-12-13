@@ -23,25 +23,20 @@ The project has two parts:
 
 ✨ What You Can Do With It
 
-As a Visitor (Public Site)
+### As a Visitor (Public Site)
 
+- Interactive pipeline preview showing follow-up due-date automation
+- Compare pricing plans (`Starter`, `Professional`, `Enterprise`) with Monthly / Annual (`-20%`) toggle and `USD` / `INR` / `EUR` currency switcher
+- Book a demo (sets CRM follow-up due date) or send a contact inquiry directly into the CRM
+- Subscribe to the newsletter & browse the FAQ
 
-Read about the product and its features
-Compare pricing plans (Starter / Professional / Enterprise)
-Book a demo or send a message
-Subscribe to the newsletter
-Browse the FAQ
+### As an Admin (Admin Panel)
 
-
-As an Admin (Admin Panel)
-
-
-See your numbers instantly — Total leads, qualified leads, conversion rate, and monthly revenue all on one screen
-Add leads in seconds — Name, email, company, phone, deal value, notes — done
-Track where every lead stands — New → Contacted → Qualified → Converted
-Search instantly — Find any lead by name, email, or company
-Manage your team — Add sales reps, track who's handling how many leads
-Check your pipeline — See where leads are dropping off in your funnel
+- **Dashboard & Due-Date Queue:** Live KPIs, overdue & due-today counts, converted revenue vs open pipeline, pipeline chart, and one-click follow-up actions
+- **Leads (Table & Drag-and-Drop Kanban Board):** Search, stage & due-date filters (`Overdue`, `Due Today`, `Upcoming`), sorting, slide-over Lead Detail Drawer, quick reschedule pills (`Today`, `+1d`, `+3d`, `+7d`), and CSV export
+- **Automation & Due Dates:** Auto-schedule follow-up due dates on stage moves, auto-assign incoming leads via round-robin, auto-prioritize high-value deals, and auto-escalate overdue leads
+- **Analytics:** Live conversion funnel, dynamic lead sources, due-date health breakdown, and team performance
+- **Team & Settings:** Manage team reps, switch workspace currency (`USD`, `INR`, `EUR`), toggle Dark Mode, export JSON backups, or restore sample data
 
 
 

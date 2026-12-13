@@ -11,42 +11,168 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+function getLocalDateOffset(days = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+// Default demo date input to tomorrow
+const demoDateInput = document.getElementById('demo-date-input');
+if (demoDateInput && !demoDateInput.value) {
+  demoDateInput.value = getLocalDateOffset(1);
+  demoDateInput.min = getLocalDateOffset(0);
+}
+
 // Mobile menu toggle
 if (toggle && navLinks && navActions) {
   toggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
+    const isOpen = navLinks.classList.toggle('open');
     navActions.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Close menu when a link is clicked
-  document.querySelectorAll('.nav-links a, .nav-actions a').forEach(link => {
+  document.querySelectorAll('.nav-links a, .nav-actions a, .nav-actions button').forEach((link) => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
       navActions.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
     });
   });
 }
 
+// Interactive Hero Pipeline Preview
+const PREVIEW_STAGE_DATA = {
+  New: {
+    company: 'Design Studio',
+    lead: 'Priya Nair',
+    dueBadge: 'Due +1d',
+    dueClass: 'pill',
+    rule: 'Automation sets a +1 day follow-up due date and assigns a rep automatically.',
+    progress: '28%'
+  },
+  Contacted: {
+    company: 'StartupHub',
+    lead: 'Rohan Mehta',
+    dueBadge: 'Due +3d',
+    dueClass: 'pill warn',
+    rule: 'First outreach logged. Follow-up due date automatically bumps by +3 days.',
+    progress: '54%'
+  },
+  Qualified: {
+    company: 'TechCorp India',
+    lead: 'Ananya Sharma',
+    dueBadge: 'Due Today',
+    dueClass: 'pill warn',
+    rule: 'High-value opportunity prioritized as Hot with proposal due-date reminder.',
+    progress: '78%'
+  },
+  Converted: {
+    company: 'LogisticsPro',
+    lead: 'Vikram Singh',
+    dueBadge: 'Closed Won',
+    dueClass: 'pill success',
+    rule: 'Deal closed! Follow-up reminder clears automatically and revenue updates.',
+    progress: '100%'
+  }
+};
+
+function selectPreviewStage(stage, button) {
+  const data = PREVIEW_STAGE_DATA[stage];
+  if (!data) return;
+
+  document.querySelectorAll('.preview-stage-btn').forEach((btn) => btn.classList.remove('active'));
+  if (button) button.classList.add('active');
+
+  const companyEl = document.getElementById('preview-company');
+  const leadEl = document.getElementById('preview-lead-name');
+  const badgeEl = document.getElementById('preview-due-badge');
+  const ruleEl = document.getElementById('preview-rule-text');
+  const barEl = document.getElementById('preview-progress-bar');
+
+  if (companyEl) companyEl.textContent = data.company;
+  if (leadEl) leadEl.textContent = data.lead;
+  if (badgeEl) {
+    badgeEl.textContent = data.dueBadge;
+    badgeEl.className = data.dueClass;
+  }
+  if (ruleEl) ruleEl.textContent = data.rule;
+  if (barEl) barEl.style.width = data.progress;
+}
+
+// Interactive Pricing Currency & Billing Toggle
+const PRICING_STATE = {
+  billing: 'monthly',
+  currency: 'USD'
+};
+
+const PRICING_RATES = {
+  USD: { symbol: '$', starter: 29, pro: 99 },
+  INR: { symbol: '₹', starter: 2499, pro: 7999 },
+  EUR: { symbol: '€', starter: 27, pro: 89 }
+};
+
+function renderPricing() {
+  const rate = PRICING_RATES[PRICING_STATE.currency] || PRICING_RATES.USD;
+  const multiplier = PRICING_STATE.billing === 'annual' ? 0.8 : 1;
+  const starterPrice = Math.round(rate.starter * multiplier).toLocaleString();
+  const proPrice = Math.round(rate.pro * multiplier).toLocaleString();
+  const suffix = PRICING_STATE.billing === 'annual' ? '/mo billed yearly' : '/mo';
+
+  const starterEl = document.getElementById('price-starter');
+  const proEl = document.getElementById('price-pro');
+  if (starterEl) starterEl.innerHTML = `<span>${rate.symbol}</span>${starterPrice}<span>${suffix}</span>`;
+  if (proEl) proEl.innerHTML = `<span>${rate.symbol}</span>${proPrice}<span>${suffix}</span>`;
+}
+
+function setBillingCycle(cycle) {
+  PRICING_STATE.billing = cycle;
+  document.querySelectorAll('[data-billing]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.billing === cycle);
+  });
+  renderPricing();
+}
+
+function setPricingCurrency(currency) {
+  PRICING_STATE.currency = currency;
+  document.querySelectorAll('[data-currency]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.currency === currency);
+  });
+  renderPricing();
+}
+
 // Modal functions
 function openModal(modalId) {
-  document.getElementById(modalId).style.display = 'flex';
+  const modal = document.getElementById(modalId);
+  if (modal) modal.style.display = 'flex';
 }
 
 function closeModal(event, modalId) {
   const modal = document.getElementById(modalId);
+  if (!modal) return;
   if (event && event.target !== modal) return;
   modal.style.display = 'none';
 }
 
 function openDemoModal() {
+  if (demoDateInput && !demoDateInput.value) {
+    demoDateInput.value = getLocalDateOffset(1);
+  }
   openModal('demoModal');
 }
 
-function openContactForm() {
+function openContactForm(planName = '') {
+  const planInput = document.getElementById('contact-plan-input');
+  if (planInput) {
+    planInput.value = planName || 'General Inquiry';
+  }
   openModal('contactModal');
 }
 
-// Shared browser storage helpers for public lead capture
+// Shared browser storage helper for public lead capture
 function savePublicLeadToCRM(leadInput, activityText) {
   try {
     const rawPending = localStorage.getItem('leadflow_pending_leads');
@@ -57,15 +183,17 @@ function savePublicLeadToCRM(leadInput, activityText) {
         email: leadInput.email || '',
         company: leadInput.company || '',
         phone: leadInput.phone || '',
+        source: leadInput.source || 'Website Form',
         status: 'New',
-        value: 0,
+        value: leadInput.value || 0,
+        dueDate: leadInput.dueDate || getLocalDateOffset(1),
         notes: leadInput.notes || '',
         activityText
       });
       localStorage.setItem('leadflow_pending_leads', JSON.stringify(pending));
     }
   } catch {
-    // Ignore storage errors when running in restricted browser contexts
+    // Ignore storage errors in restricted browser contexts
   }
 }
 
@@ -74,44 +202,55 @@ function submitDemoForm(event) {
   event.preventDefault();
   const formData = new FormData(event.target);
   const data = {
-    name: formData.get('name'),
-    email: formData.get('email'),
-    company: formData.get('company'),
-    date: formData.get('date')
+    name: String(formData.get('name') || '').trim(),
+    email: String(formData.get('email') || '').trim(),
+    company: String(formData.get('company') || '').trim(),
+    phone: String(formData.get('phone') || '').trim(),
+    date: String(formData.get('date') || '').trim() || getLocalDateOffset(1)
   };
   savePublicLeadToCRM(
     {
       name: data.name,
       email: data.email,
       company: data.company,
+      phone: data.phone,
+      source: 'Demo Booking',
+      value: 35000,
+      dueDate: data.date,
       notes: `Demo requested for ${data.date}`
     },
-    `Demo requested by ${data.name} (${data.company})`
+    `Demo requested by ${data.name} (${data.company}) — due ${data.date}`
   );
-  showToast('Demo scheduled! We\'ll contact you soon.', 'success');
+  showToast('Demo scheduled! Lead added to CRM with due date.', 'success');
   closeModal(null, 'demoModal');
   event.target.reset();
+  if (demoDateInput) demoDateInput.value = getLocalDateOffset(1);
 }
 
 function submitContactForm(event) {
   event.preventDefault();
   const formData = new FormData(event.target);
   const data = {
-    name: formData.get('name'),
-    email: formData.get('email'),
-    company: formData.get('company'),
-    message: formData.get('message')
+    name: String(formData.get('name') || '').trim(),
+    email: String(formData.get('email') || '').trim(),
+    company: String(formData.get('company') || '').trim(),
+    plan: String(formData.get('plan') || 'General Inquiry').trim(),
+    message: String(formData.get('message') || '').trim()
   };
+  const autoDueDate = getLocalDateOffset(1);
   savePublicLeadToCRM(
     {
       name: data.name,
       email: data.email,
       company: data.company,
-      notes: data.message
+      source: 'Website Form',
+      value: data.plan.includes('Enterprise') ? 75000 : data.plan.includes('Professional') ? 45000 : 25000,
+      dueDate: autoDueDate,
+      notes: `[${data.plan}] ${data.message}`
     },
-    `New contact inquiry from ${data.name} (${data.company})`
+    `Website inquiry from ${data.name} (${data.company}) — auto-due ${autoDueDate}`
   );
-  showToast('Message sent! We\'ll get back to you soon.', 'success');
+  showToast('Message sent! Follow-up scheduled in CRM.', 'success');
   closeModal(null, 'contactModal');
   event.target.reset();
 }
@@ -128,113 +267,49 @@ function showToast(message, type = 'success') {
 }
 
 // Scroll animations for cards
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  },
-  { threshold: 0.18 }
-);
+if (typeof IntersectionObserver !== 'undefined') {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    },
+    { threshold: 0.14 }
+  );
 
-document.querySelectorAll('.feature-card, .step-card, .insight-box, .testimonial-card, .cta-card').forEach((el) => {
-  el.classList.add('fade-in');
-  observer.observe(el);
-});
-
-// Stats counter animation
-function animateCounter(element, target, duration = 1500) {
-  if (element.dataset.animated) return;
-  element.dataset.animated = 'true';
-
-  const start = 0;
-  const increment = target / (duration / 16);
-  let current = start;
-
-  const timer = setInterval(() => {
-    current += increment;
-    if (current >= target) {
-      element.textContent = target;
-      clearInterval(timer);
-    } else {
-      element.textContent = Math.floor(current);
-    }
-  }, 16);
+  document.querySelectorAll('.feature-card, .step-card, .insight-box, .cta-card').forEach((el) => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
 }
-
-// Trigger stats animation on scroll
-const statsObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const stat = entry.target;
-        const value = parseInt(stat.dataset.value || stat.textContent);
-        animateCounter(stat, value);
-        statsObserver.unobserve(stat);
-      }
-    });
-  },
-  { threshold: 0.5 }
-);
-
-document.querySelectorAll('.stat-value').forEach((el) => {
-  if (el.textContent.includes('%') || el.textContent.match(/^\d+$/)) {
-    const numValue = parseInt(el.textContent);
-    el.dataset.value = numValue;
-    statsObserver.observe(el);
-  }
-});
-
-// Feature card hover effect
-document.querySelectorAll('.feature-card, .step-card, .insight-box').forEach((card) => {
-  card.addEventListener('mouseenter', function () {
-    this.style.transform = 'translateY(-4px)';
-  });
-  card.addEventListener('mouseleave', function () {
-    this.style.transform = 'translateY(0)';
-  });
-});
-
-// Update button click handlers
-document.querySelectorAll('[onclick*="#contact"]').forEach((btn) => {
-  if (btn.textContent.includes('Get Started')) {
-    btn.onclick = () => openDemoModal();
-  }
-});
-
-// Book Demo button
-document.querySelectorAll('.nav-btn-dark').forEach((btn) => {
-  if (btn.textContent.includes('Book Demo')) {
-    btn.onclick = (e) => {
-      e.preventDefault();
-      openDemoModal();
-    };
-  }
-});
 
 // Smooth scroll behavior for navigation
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', function (e) {
     const href = this.getAttribute('href');
-    if (href !== '#' && document.querySelector(href)) {
+    if (href && href !== '#' && document.querySelector(href)) {
       e.preventDefault();
       document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
     }
   });
 });
 
-/* ═══════════════════════════════════════════
-   NEW FEATURES
-   ═══════════════════════════════════════════ */
-
 // Newsletter subscription
 function submitNewsletter(event) {
   event.preventDefault();
-  const email = event.target.querySelector('input[name="email"]').value;
-  console.log('Newsletter subscription:', email);
-  showToast('✓ Thank you for subscribing! Check your email for confirmation.', 'success');
+  const email = event.target.querySelector('input[name="email"]').value.trim();
+  try {
+    const list = JSON.parse(localStorage.getItem('leadflow_newsletter') || '[]');
+    if (Array.isArray(list) && !list.includes(email)) {
+      list.push(email);
+      localStorage.setItem('leadflow_newsletter', JSON.stringify(list));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  showToast('✓ Subscribed! Weekly pipeline tips will be sent to your inbox.', 'success');
   event.target.reset();
 }
 
@@ -244,7 +319,6 @@ function toggleFAQ(button) {
   const answer = faqItem.querySelector('.faq-answer');
   const isOpen = faqItem.classList.contains('open');
 
-  // Close all other FAQs
   document.querySelectorAll('.faq-item').forEach((item) => {
     if (item !== faqItem) {
       item.classList.remove('open');
@@ -252,7 +326,6 @@ function toggleFAQ(button) {
     }
   });
 
-  // Toggle current FAQ
   if (isOpen) {
     faqItem.classList.remove('open');
     answer.style.display = 'none';
@@ -266,9 +339,8 @@ function toggleFAQ(button) {
 function scrollTestimonials(direction) {
   const carousel = document.querySelector('.testimonials-carousel');
   if (!carousel) return;
-  const scrollAmount = 372; // Card width + gap
   carousel.scrollBy({
-    left: direction * scrollAmount,
+    left: direction * 372,
     behavior: 'smooth'
   });
 }
@@ -279,26 +351,3 @@ document.addEventListener('keydown', (e) => {
     ['demoModal', 'contactModal'].forEach((id) => closeModal(null, id));
   }
 });
-
-// Auto-scroll testimonials on load
-window.addEventListener('load', () => {
-  const carousel = document.querySelector('.testimonials-carousel');
-  if (carousel) {
-    // Optional: Auto-rotate testimonials every 8 seconds
-    // setInterval(() => {
-    //   scrollTestimonials(1);
-    // }, 8000);
-  }
-});
-
-// Keyboard navigation for FAQ
-document.querySelectorAll('.faq-question').forEach((button) => {
-  button.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      toggleFAQ(button);
-    }
-  });
-});
-
-

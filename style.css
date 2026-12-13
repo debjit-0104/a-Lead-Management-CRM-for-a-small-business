@@ -112,10 +112,17 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.8rem 1rem;
-  font-size: 0.95rem;
+  padding: 0.72rem 1.05rem;
+  font-size: 0.92rem;
   font-weight: 700;
   border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn:hover {
+  transform: translateY(-1px);
 }
 
 .nav-btn-light {
@@ -190,9 +197,11 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.92rem 1.2rem;
+  padding: 0.92rem 1.25rem;
   border-radius: 999px;
   font-weight: 700;
+  border: none;
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -305,32 +314,174 @@ img {
   color: #047857;
 }
 
-.panel-chart {
-  background: linear-gradient(180deg, #f8f9ff 0%, #f5f3ff 100%);
-  border-radius: 18px;
-  padding: 32px 18px;
-  margin: 16px 0;
-}
-
-.chart-bars {
+.preview-stages {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  align-items: end;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 5px;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+
+.preview-stage-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 6px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preview-stage-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+}
+
+.preview-card-detail {
+  background: linear-gradient(180deg, #f8f9ff 0%, #f5f3ff 100%);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.preview-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   gap: 10px;
-  height: 220px;
 }
 
-.chart-bars span {
+.preview-detail-head small {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.preview-detail-head h3 {
+  font-size: 1.15rem;
+  margin-top: 2px;
+}
+
+.preview-rule-note {
+  margin: 12px 0 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.pill.warn {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.side-panel-meta {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.insights-cta {
+  margin-top: 22px;
+}
+
+.automation-preview-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.auto-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.auto-preview-row > div {
+  flex: 1;
+}
+
+.auto-preview-row strong {
   display: block;
-  background: linear-gradient(180deg, #a5b4fc, #5b5ff7);
-  border-radius: 999px 999px 10px 10px;
+  font-size: 0.92rem;
 }
 
-.chart-bars span:nth-child(1) { height: 48%; }
-.chart-bars span:nth-child(2) { height: 72%; }
-.chart-bars span:nth-child(3) { height: 58%; }
-.chart-bars span:nth-child(4) { height: 88%; }
-.chart-bars span:nth-child(5) { height: 76%; }
+.auto-preview-row small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.auto-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.auto-dot.overdue { background: #ef4444; }
+.auto-dot.today { background: #f59e0b; }
+.auto-dot.done { background: #10b981; }
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pricing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.billing-toggle,
+.currency-pills {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+
+.toggle-chip {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-chip.active {
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: #fff;
+}
+
+.save-tag {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 3px;
+}
+
+.toggle-chip:not(.active) .save-tag {
+  background: #ecfdf5;
+  color: #047857;
+}
 
 .panel-stats {
   gap: 12px;
