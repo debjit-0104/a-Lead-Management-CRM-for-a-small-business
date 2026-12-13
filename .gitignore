@@ -1,25 +1,10 @@
-# Dependencies
-node_modules/
-
-# Build outputs
-dist/
-build/
-
-# Local SQLite database and runtime data
-data/
-*.db
-*.db-wal
-*.db-shm
-*.sqlite
-
 # Environment & logs
 .env
 .env.local
 *.log
-npm-debug.log*
 
-# Python venv
-.venv/
+# Unused local dependency remnants
+node_modules/
 
 # OS & editor junk
 .DS_Store

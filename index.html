@@ -1,20 +1,562 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LeadFlow — Small-Business Lead Management CRM</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/app.css" />
-  </head>
-  <body class="bg-[#FAF9F6] text-[#1C1917] antialiased selection:bg-emerald-900 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/assets/app.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadFlow | Smarter Sales Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-icon">⟡</span>
+        <span class="brand-text">LeadFlow</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-btn nav-btn-light" href="#features">Learn More</a>
+        <a class="nav-btn nav-btn-dark" href="#contact">Book Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">AI-powered lead management</span>
+          <h1>Turn more leads into revenue with one smart pipeline.</h1>
+          <p>
+            Track every conversation, prioritize hot opportunities, and give your team real-time clarity from first contact to closed deal.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get Started</a>
+            <a class="btn btn-secondary" href="#features">See Features</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong>98%</strong>
+              <span>Lead response rate</span>
+            </div>
+            <div>
+              <strong>32%</strong>
+              <span>Faster follow-ups</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-card main-panel">
+            <div class="panel-top">
+              <span>Pipeline Overview</span>
+              <span class="pill">Live</span>
+            </div>
+            <div class="panel-chart">
+              <div class="chart-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="panel-stats">
+              <div>
+                <small>New Leads</small>
+                <strong>124</strong>
+              </div>
+              <div>
+                <small>Qualified</small>
+                <strong>46</strong>
+              </div>
+            </div>
+          </div>
+          <div class="panel-card side-panel">
+            <p>Top opportunity</p>
+            <h3>NovaTech Solutions</h3>
+            <span class="pill success">Qualified</span>
+            <div class="mini-progress">
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logo-strip">
+      <div class="container logo-strip-inner">
+        <span>Trusted by teams at</span>
+        <div>
+          <strong>Acme</strong>
+          <strong>PulseLab</strong>
+          <strong>Vertex</strong>
+          <strong>Northstar</strong>
+          <strong>OrbitX</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why teams choose LeadFlow</span>
+          <h2>Everything you need to grow your pipeline.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3>Instant visibility</h3>
+            <p>See deal health, owner activity, and next steps in one clean workspace.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">🤖</span>
+            <h3>AI recommendations</h3>
+            <p>Get smart suggestions on follow-ups, lead scoring, and outreach timing.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">📈</span>
+            <h3>Performance insights</h3>
+            <p>Measure conversions, response time, and team momentum with built-in analytics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="insights" id="insights">
+      <div class="container insights-grid">
+        <div>
+          <span class="eyebrow">Insights</span>
+          <h2>Keep your team focused on the right deals.</h2>
+          <p>
+            LeadFlow helps sales teams spot bottlenecks early, rebalance workload, and move high-value opportunities forward faster.
+          </p>
+          <ul class="check-list">
+            <li>Automated lead prioritization</li>
+            <li>Custom follow-up reminders</li>
+            <li>Real-time pipeline forecasting</li>
+          </ul>
+        </div>
+        <div class="insight-box">
+          <div class="insight-top">
+            <span>Conversion rate</span>
+            <strong>+18.4%</strong>
+          </div>
+          <div class="insight-bars">
+            <span style="height: 55%"></span>
+            <span style="height: 78%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 90%"></span>
+            <span style="height: 82%"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>A simple flow from lead to close.</h2>
+        </div>
+        <div class="workflow-grid">
+          <article class="step-card">
+            <span>01</span>
+            <h3>Capture leads</h3>
+            <p>Bring in leads from web forms, campaigns, referrals, and outbound channels.</p>
+          </article>
+          <article class="step-card">
+            <span>02</span>
+            <h3>Qualify quickly</h3>
+            <p>Use status tags, notes, and AI signals to focus on the most promising accounts.</p>
+          </article>
+          <article class="step-card">
+            <span>03</span>
+            <h3>Close confidently</h3>
+            <p>Keep every follow-up on track and forecast revenue with confidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Transparent pricing</span>
+          <h2>Simple plans that scale with your business.</h2>
+          <p>Start free, upgrade when you're ready. No hidden fees.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3>Starter</h3>
+            <div class="price"><span>$</span>29<span>/mo</span></div>
+            <p class="price-desc">Perfect for small teams</p>
+            <ul class="feature-list">
+              <li>✓ Up to 500 leads</li>
+              <li>✓ 1 user seat</li>
+              <li>✓ Basic automation</li>
+              <li>✓ Email support</li>
+            </ul>
+            <button class="btn btn-secondary" onclick="openContactForm()">Get Started</button>
+          </article>
+
+          <article class="pricing-card featured">
+            <div class="badge">Most Popular</div>
+            <h3>Professional</h3>
+            <div class="price"><span>$</span>99<span>/mo</span></div>
+            <p class="price-desc">Best for growing sales teams</p>
+            <ul class="feature-list">
+              <li>✓ Unlimited leads</li>
+              <li>✓ Up to 10 users</li>
+              <li>✓ Advanced AI features</li>
+              <li>✓ Custom integrations</li>
+              <li>✓ Priority support</li>
+            </ul>
+            <button class="btn btn-primary" onclick="openContactForm()">Start Free Trial</button>
+          </article>
+
+          <article class="pricing-card">
+            <h3>Enterprise</h3>
+            <div class="price">Custom</div>
+            <p class="price-desc">For large organizations</p>
+            <ul class="feature-list">
+              <li>✓ Everything in Professional</li>
+              <li>✓ Unlimited everything</li>
+              <li>✓ Dedicated support</li>
+              <li>✓ Custom implementation</li>
+              <li>✓ SLA guarantee</li>
+            </ul>
+            <button class="btn btn-secondary" onclick="openContactForm()">Contact Sales</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies / Results Section -->
+    <section class="results">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Real results from real teams</span>
+          <h2>See how LeadFlow transforms pipelines.</h2>
+        </div>
+        <div class="results-grid">
+          <article class="result-card">
+            <div class="result-number">340%</div>
+            <p>increase in lead response rate</p>
+            <small>TechCorp India</small>
+          </article>
+          <article class="result-card">
+            <div class="result-number">2.5x</div>
+            <p>faster sales cycles</p>
+            <small>StartupHub</small>
+          </article>
+          <article class="result-card">
+            <div class="result-number">47%</div>
+            <p>higher conversion rates</p>
+            <small>Design Studio</small>
+          </article>
+          <article class="result-card">
+            <div class="result-number">$2.3M</div>
+            <p>additional revenue in year one</p>
+            <small>LogisticsPro</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Carousel Section -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What customers say</span>
+          <h2>Loved by sales teams worldwide.</h2>
+        </div>
+        <div class="testimonials-carousel">
+          <div class="testimonial-item">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"LeadFlow completely transformed how our team manages leads. The AI recommendations alone have saved us hours every week."</p>
+            <div class="testimonial-author">
+              <strong>Sarah Khan</strong>
+              <span>Head of Sales, OrbitX</span>
+            </div>
+          </div>
+
+          <div class="testimonial-item">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"The best CRM we've used. Simple, powerful, and actually works the way sales teams think. Highly recommended!"</p>
+            <div class="testimonial-author">
+              <strong>Mike Rodriguez</strong>
+              <span>Sales Director, TechCorp</span>
+            </div>
+          </div>
+
+          <div class="testimonial-item">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"We went from spreadsheets to a fully automated pipeline in days. The team adoption was instant and results were immediate."</p>
+            <div class="testimonial-author">
+              <strong>Priya Desai</strong>
+              <span>Founder, Design Studio</span>
+            </div>
+          </div>
+
+          <div class="testimonial-item">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Customer support is outstanding, and the product keeps improving. Best investment we've made for our sales team."</p>
+            <div class="testimonial-author">
+              <strong>James Wilson</strong>
+              <span>VP Sales, Northstar</span>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev" onclick="scrollTestimonials(-1)">←</button>
+          <button class="carousel-btn next" onclick="scrollTestimonials(1)">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="integrations">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Integrations</span>
+          <h2>Works with tools your team already uses.</h2>
+        </div>
+        <div class="integrations-grid">
+          <div class="integration-card">
+            <div class="integration-icon">📧</div>
+            <h4>Gmail & Outlook</h4>
+            <p>Sync emails automatically</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">📅</div>
+            <h4>Google Calendar</h4>
+            <p>Schedule meetings instantly</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">📱</div>
+            <h4>Slack</h4>
+            <p>Get notifications in Slack</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">🔗</div>
+            <h4>Zapier</h4>
+            <p>Connect 1000+ apps</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">💳</div>
+            <h4>Stripe</h4>
+            <p>Track revenue data</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">📊</div>
+            <h4>Salesforce</h4>
+            <p>Two-way sync</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Questions?</span>
+          <h2>Frequently asked questions.</h2>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How quickly can we get started?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="display:none">
+              <p>You can sign up and start adding leads in minutes. Most teams are fully set up within a day. We provide onboarding support to help you get the most out of LeadFlow.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can we import our existing leads?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="display:none">
+              <p>Yes! We support CSV imports, integrations with Salesforce, and our team can help you migrate from other CRMs. Data migration is seamless.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Is there a free trial?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="display:none">
+              <p>Absolutely! Get 14 days free with full access to all features. No credit card required to start your trial.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How secure is our data?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="display:none">
+              <p>We use enterprise-grade encryption, regular security audits, and comply with GDPR, CCPA, and SOC 2 Type II standards.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What if we need custom features?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="display:none">
+              <p>Our Enterprise plan includes custom features and dedicated implementation. Contact our sales team to discuss your specific needs.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can we cancel anytime?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="display:none">
+              <p>Yes, no contracts or lock-in periods. Cancel anytime, and we'll help you export your data.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+      <div class="container newsletter-card">
+        <div>
+          <h3>Stay updated with sales tips</h3>
+          <p>Get weekly insights on improving your pipeline and closing deals faster.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="submitNewsletter(event)">
+          <input type="email" placeholder="Enter your email" name="email" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+    <section class="testimonial">
+      <div class="container testimonial-card">
+        <p>
+          “LeadFlow helped our sales team reduce missed follow-ups and gave us a clear picture of what actually drives growth.”
+        </p>
+        <div>
+          <strong>Sarah Khan</strong>
+          <span>Head of Sales, OrbitX</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container cta-card">
+        <div>
+          <span class="eyebrow">Ready to grow?</span>
+          <h2>Build a faster, smarter sales pipeline today.</h2>
+        </div>
+        <button class="btn btn-primary" onclick="openContactForm()">Contact Sales</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Demo Booking -->
+  <div class="modal-overlay" id="demoModal" style="display:none" onclick="closeModal(event, 'demoModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Book a Demo</h3>
+        <button class="modal-close" onclick="closeModal(null, 'demoModal')">&times;</button>
+      </div>
+      <form class="modal-form" onsubmit="submitDemoForm(event)">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-field">
+          <label>Company</label>
+          <input type="text" name="company" required />
+        </div>
+        <div class="form-field">
+          <label>Preferred Date</label>
+          <input type="date" name="date" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal(null, 'demoModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Schedule Demo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Contact Form -->
+  <div class="modal-overlay" id="contactModal" style="display:none" onclick="closeModal(event, 'contactModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Contact Sales</h3>
+        <button class="modal-close" onclick="closeModal(null, 'contactModal')">&times;</button>
+      </div>
+      <form class="modal-form" onsubmit="submitContactForm(event)">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-field">
+          <label>Company</label>
+          <input type="text" name="company" required />
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea name="message" rows="4" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal(null, 'contactModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> LeadFlow. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="admin.html">Admin Panel</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
+
