@@ -1,142 +1,74 @@
-LeadFlow CRM 🚀
-
-A Lead Management Tool Built for Small Businesses That Are Tired of Losing Track of Customers
-
-Show Image
-Show Image
-Show Image
-
-
-💡 Why I Built This
-
-Most small businesses track their leads in WhatsApp chats, sticky notes, or messy Excel sheets. Things fall through the cracks. Follow-ups get missed. Deals are lost.
-
-I built LeadFlow CRM to solve exactly that — a clean, simple dashboard where a small sales team can see every lead, track where each one stands, and actually close more deals.
-
-No subscription fees. No complex setup. Just open the browser and start working.
-
-
-🖥️ What It Looks Like
-
-The project has two parts:
-
-1. The Public Website — What your customers see when they visit. A professional landing page that explains your product, shows pricing, and lets visitors book a demo or contact you.
-
-2. The Admin Panel — What you (the business owner or sales team) use every day. A private dashboard to manage everything behind the scenes.
-
-
-✨ What You Can Do With It
-
-As a Visitor (Public Site)
-
-
-Read about the product and its features
-Compare pricing plans (Starter / Professional / Enterprise)
-Book a demo or send a message
-Subscribe to the newsletter
-Browse the FAQ
-
-
-As an Admin (Admin Panel)
-
-
-See your numbers instantly — Total leads, qualified leads, conversion rate, and monthly revenue all on one screen
-Add leads in seconds — Name, email, company, phone, deal value, notes — done
-Track where every lead stands — New → Contacted → Qualified → Converted
-Search instantly — Find any lead by name, email, or company
-Manage your team — Add sales reps, track who's handling how many leads
-Check your pipeline — See where leads are dropping off in your funnel
-
-
-
-📁 Files at a Glance
-
-LeadFlow-CRM/
-│
-├── index.html          ← The public website visitors see
-├── style.css           ← Website styling
-├── script.js           ← Website interactions
-│
-├── admin.html          ← Your private CRM dashboard
-├── admin-style.css     ← Dashboard styling
-└── admin-script.js     ← Dashboard logic
-
-
-🚀 How to Run It
-
-No installations. No npm install. Nothing complicated.
-
-Quick way — just open it:
-Double-click index.html. Done.
-
-Better way — run a local server:
-
-bashcd LeadFlow-CRM
-python -m http.server 8000
-
-Then visit:
-
-
-🌐 Website: http://localhost:8000/index.html
-🔧 Admin Panel: http://localhost:8000/admin.html
-
-
-
-📊 Using the Admin Panel
-
-What you want to doHow to do itAdd a new leadLeads tab → "+ Add New Lead" → fill the formUpdate a lead's statusClick "Edit" on any row → change status → saveRemove a leadClick "Delete" → confirmFind someone fastType their name or email in the search barAdd a team memberTeam tab → "+ Add Team Member"
-
-How a lead moves through your pipeline:
-
-New  →  Contacted  →  Qualified  →  Converted  🎉
-
-
-🛠️ Tech Stack
-
-Built with just the basics — no frameworks, no dependencies, nothing to install.
-
-WhatWhyHTML5StructureCSS3Design + animations + responsive layoutVanilla JavaScriptAll the interactivity and data handling
-
-
-⚠️ Heads up: This is a frontend-only prototype right now. Data lives in the browser's memory, so it resets when you close the tab. A backend + database integration is planned for the next version.
-
-
-
-
-📱 Works on Every Device
-
-DeviceScreen SizeDesktop1024px and aboveTablet768px – 1024pxMobile480px – 768pxSmall phonesBelow 480px
-
-
-🔮 What's Coming Next
-
-This is version 1 — a working prototype. Here's what I'm planning to add:
-
-
- Real backend with Node.js or Firebase so data actually saves
- Login system so only authorized users can access the admin panel
- Export leads to CSV or PDF
- Email alerts when a lead status changes
- Charts and monthly reports
- Calendar to schedule follow-ups
-
-
-
-🙋 About Me
-
-Debjit Kundu
-BCA Student | Banwarilal Bhalotia College (B.B. College), affiliated with Kazi Nazrul University (KNU), Asansol
-📍 Bankura, West Bengal, India
-
-I'm building real-world projects to sharpen my skills and create a strong portfolio. LeadFlow CRM is one of those projects — built from scratch to solve a real problem.
-
-Show Image
-Show Image
-
-
-📄 License
-
-Open source under the MIT License. Use it, learn from it, build on it.
-
-
-If you find this useful or have suggestions, feel free to open an issue or drop a message. Always open to feedback.
+# LeadFlow CRM
+
+A small-business lead management CRM and public website built with **Node.js**, **Express**, **native SQLite (`node:sqlite`)**, **React**, and **Tailwind CSS**.
+
+## What’s Included
+
+- **Public Website (`/`)**: Grounded small-business landing page with an interactive pipeline explorer, currency-switchable pricing preview (`USD`, `INR`, `EUR`), FAQ accordion, newsletter subscription, and connected demo/contact capture forms that write directly to the CRM database.
+- **CRM Workspace (`/workspace` & `/admin`)**:
+  - **Dashboard**: Live KPIs separating **Converted Revenue** from **Open Pipeline**, pipeline stage breakdown, recent activity log, and local rule-based **Next-Action Insights** (overdue follow-ups, due today, unassigned inquiries, stale high-value deals).
+  - **Leads Management**: Searchable, multi-filter Table and drag-and-drop Kanban Board views (`New`, `Contacted`, `Qualified`, `Converted`, and optional `Lost`), slide-over Lead Detail Drawer (inline stage progression, follow-up date, owner assignment, notes), modal add/edit validation, click-to-copy contact actions, and CSV export.
+  - **Analytics**: Dynamic monotonic conversion funnel, channel breakdown, and live team performance metrics.
+  - **Team & Switcher**: Add, edit, and remove team members; switch the active workspace rep directly from the top bar.
+  - **Settings**: Workspace profile, currency switcher (`USD $`, `INR ₹`, `EUR €`), notification alerts toggle, optional shared passcode lock, JSON backup export, and sample data restore.
+
+## Quick Start
+
+Requires **Node.js 24+** (`node:sqlite` built-in).
+
+```bash
+npm install
+npm run dev
+```
+
+- **Dev Server (`devserver.jsx`):** `http://localhost:5173` and your local network IP (`http://<your-ip>:5173`) — served on a unified Node.js + Express server with `rolldown` JSX bundling, `@tailwindcss/node` CSS compilation, live reload, and SQLite APIs (no Vite).
+- **Windows PowerShell note:** If PowerShell script execution policy blocks `npm`, run `npm.cmd run dev` or `cmd /c npm run dev`.
+
+### Production Build & Run
+
+```bash
+npm run build
+npm start
+```
+
+### Tests & Linting
+
+```bash
+npm test
+npm run lint
+```
+
+## Project Structure
+
+```text
+├── devserver.jsx            # Unified Node.js dev server (React JSX + Tailwind + API + live reload)
+├── index.html
+├── public/favicon.svg
+├── scripts/
+│   ├── build.mjs            # Production asset builder (dist/assets/app.js & app.css)
+│   ├── bundler.mjs          # Shared rolldown + @tailwindcss/node compiler & LAN helpers
+│   └── jsx-loader.mjs       # Node.js registerHooks loader for .jsx execution
+├── server/
+│   ├── app.js               # Express routes & workspace API
+│   ├── auth.js              # Scrypt passcode hashing & HMAC session tokens
+│   ├── db.js                # node:sqlite schema & realistic sample seeding
+│   ├── index.js             # Production server entrypoint
+│   ├── insights.js          # Local rule-based insights & live analytics
+│   └── validation.js        # Input validation & sanitization
+├── src/
+│   ├── components/          # Shared UI primitives (Modal, ConfirmDialog, CopyButton, Toast, etc.)
+│   ├── lib/                 # API client & currency/date/CSV/clipboard helpers
+│   ├── pages/               # LandingPage (/) and WorkspacePage (/workspace)
+│   └── workspace/           # Dashboard, Leads (Table + Drag-and-Drop Board), Drawer, Analytics, Team, Settings
+└── tests/                   # Automated node:test API & utility tests
+```
+
+## Author
+
+**Debjit Kundu**  
+BCA Student | Banwarilal Bhalotia College (B.B. College), affiliated with Kazi Nazrul University (KNU), Asansol  
+Bankura, West Bengal, India
+
+## License
+
+Open source under the MIT License.
